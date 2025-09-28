@@ -1,0 +1,56 @@
+{
+	"name": "inova-system",
+	"version": "1.0.0",
+	"description": "Inova AI system",
+	"keywords": [
+		"AI",
+		"Sentiment",
+		"Analysis",
+		"Opinion",
+		"Mining"
+	],
+	"homepage": "https://github.com/weareinova/inova-system#readme",
+	"bugs": {
+		"url": "https://github.com/weareinova/inova-system/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/weareinova/inova-system.git"
+	},
+	"license": "ISC",
+	"author": "Chimeremnma Ojinta",
+	"type": "commonjs",
+	"main": "index.js",
+	"scripts": {
+		"build": "rimraf dist && npx tsc",
+		"prestart": "npm run build",
+		"start": "node dist/app.js",
+		"preserve": "npm run build",
+		"serve": "concurrently \"npx tsc -w\"  \"nodemon dist/app.js\"",
+		"lint": "eslint . --ext .ts"
+	},
+	"dependencies": {
+		"@ai-sdk/google": "^2.0.14",
+		"ai": "^5.0.47",
+		"axios": "^1.12.2",
+		"dotenv": "^17.2.2",
+		"exa-js": "^1.9.3",
+		"express": "^5.1.0",
+		"puppeteer": "^24.22.0",
+		"zod": "^4.1.9"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.36.0",
+		"@types/express": "^5.0.3",
+		"@types/node": "^24.5.2",
+		"@typescript-eslint/eslint-plugin": "^8.44.0",
+		"@typescript-eslint/parser": "^8.44.0",
+		"concurrently": "^9.2.1",
+		"globals": "^16.4.0",
+		"nodemon": "^3.1.10",
+		"rimraf": "^6.0.1",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.2",
+		"typescript-eslint": "^8.44.0"
+	}
+}
