@@ -1,9 +1,18 @@
 import { PORT } from "./config/env.js"
+import cors from "cors"
 import express from "express"
 import errorMiddleware from "./middleware/error.middleware.js"
 import promptRouter from "./routes/prompt.route.js"
 
 const app = express()
+
+app.use(
+	cors({
+		origin: "http://localhost:5173", // your frontend URL
+		methods: ["GET", "POST", "PUT", "DELETE"],
+		credentials: true,
+	})
+)
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
@@ -18,7 +27,5 @@ app.get("/", (req, res) => {
 app.use(errorMiddleware)
 
 app.listen(PORT, () => {
-	console.log(
-		`Agent of Shield API is running live on http://localhost:${PORT}`
-	)
+	console.log(`Agent of Shield API is running live on http://localhost:${PORT}`)
 })

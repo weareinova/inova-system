@@ -6,6 +6,7 @@ import { SearchDataRequestSchema } from "../lib/schemas"
 export const dataSearch = async (
 	prompt: string
 ): Promise<string | SearchDataRequestSchema[]> => {
+	console.log("Initiating news search")
 	const { text, toolResults } = await generateText({
 		model: mainModel,
 		prompt: prompt,
@@ -15,6 +16,7 @@ export const dataSearch = async (
 	const result = toolResults[0]
 
 	if (toolResults.length > 0 && result.toolName == "searchTool") {
+		console.log("News search complete")
 		return result.output as SearchDataRequestSchema[]
 	}
 

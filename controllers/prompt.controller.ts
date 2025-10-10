@@ -1,8 +1,9 @@
 import { NextFunction, Request, Response } from "express"
-import z from "zod"
+import z, { boolean } from "zod"
 import { createCustomError } from "../utils/helpers"
 import { sentimentResearch } from "../ai/sentimentResearch"
 import { dataSearch } from "../ai/dataSearch"
+import { twitterSearch } from "../utils/twitterSearch/twitterSearch"
 
 const SentimentRequestSchema = z.object({
 	asset: z.string(),
@@ -27,7 +28,13 @@ export const getSentiment = async (
 
 		const searchedData = await dataSearch(prompt)
 
-		const analyseData = await sentimentResearch(searchedData, asset)
+		const twitterData = await twitterSearch(asset)
+
+		const analyseData = await sentimentResearch(
+			searchedData,
+			twitterData,
+			asset
+		)
 
 		res.status(200).json({
 			success: true,

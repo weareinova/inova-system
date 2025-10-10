@@ -3,10 +3,14 @@ import { SearchDataRequestSchema, TimeSeriesStockData } from "../lib/schemas"
 import { ALPHA_VANTAGE_API_KEY } from "../config/env.js"
 import { CustomError } from "../utils/services"
 import { createCustomError } from "../utils/helpers"
-import { sentimentAnalysis } from "../utils/sentimentAnalyser/sentimentAnalyser"
+import {
+	sentimentAnalysis,
+	sentimentReport,
+} from "../utils/sentimentAnalyser/sentimentAnalyser"
 
 const getTimeSeriesStockData = async (asset: string) => {
 	try {
+		console.log("Fetching time series stock data")
 		const res = await axios.get("https://www.alphavantage.co/query", {
 			params: {
 				function: "TIME_SERIES_DAILY",
@@ -15,7 +19,8 @@ const getTimeSeriesStockData = async (asset: string) => {
 				apikey: ALPHA_VANTAGE_API_KEY,
 			},
 		})
-
+		console.log("Time series stock data fetched")
+		console.log(res.data)
 		return res.data as TimeSeriesStockData
 	} catch (err) {
 		const error = err as CustomError
@@ -27,6 +32,7 @@ const getTimeSeriesStockData = async (asset: string) => {
 
 export const sentimentResearch = async (
 	searchedData: SearchDataRequestSchema[] | string,
+	twitterData: any[],
 	asset: string
 ) => {
 	if (typeof searchedData === "string") {
@@ -51,12 +57,18 @@ export const sentimentResearch = async (
 			volume: parseInt(values["5. volume"]),
 		}))
 
-	const report = await sentimentAnalysis({
+	console.log("Generating metrics")
+	const metrics = await sentimentAnalysis({
 		asset,
 		searchedData,
 		metaData,
 		limitedSeries,
 	})
 
-    return report
+	console.log("Generating report")
+	const report = await sentimentReport(metrics, searchedData, twitterData)
+
+	console.log("Report generated")
+
+	return { metrics, report }
 }

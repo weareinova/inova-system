@@ -46,4 +46,5 @@ export interface StockMetrics {
 	percentageChange: number // e.g. -3.5 (negative = drop, positive = rise)
 	trendSeries: { date: string; close: number }[]
 	marketMood: "Bullish" | "Bearish" | "Neutral"
-  }
+}
+

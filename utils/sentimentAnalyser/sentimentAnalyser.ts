@@ -1,9 +1,15 @@
 import { generateObject, generateText } from "ai"
-import { AnalysisVariables } from "../../lib/schemas"
+import {
+	AnalysisVariables,
+	SearchDataRequestSchema,
+	StockMetrics,
+} from "../../lib/schemas"
 import { mainModel } from "../services"
 import z from "zod"
 
-export const sentimentAnalysis = async (data: AnalysisVariables) => {
+export const sentimentAnalysis = async (
+	data: AnalysisVariables
+): Promise<StockMetrics> => {
 	try {
 		const firstClose = data.limitedSeries[data.limitedSeries.length - 1]?.close
 		const lastClose = data.limitedSeries[0]?.close
@@ -93,14 +99,28 @@ export const sentimentAnalysis = async (data: AnalysisVariables) => {
 	}
 }
 
-const summaryPrompt = `
-You are a financial analyst. You are given structured metrics about an asset's performance
-and a set of related news headlines.
+export const sentimentReport = async (
+	metrics: StockMetrics,
+	searchedData: SearchDataRequestSchema[],
+	twitterData: any[]
+) => {
+	const { text } = await generateText({
+		model: mainModel,
+		prompt: `You are a financial analyst. You are given the following structured metrics about an asset's performance ${JSON.stringify(
+			metrics
+		)},
+				 a set of related news headlines ${JSON.stringify(
+						searchedData
+					)} and a set of related twitter data ${JSON.stringify(twitterData)}.
 
-Write a concise executive summary (2-3 short paragraphs max) that explains:
-- The overall price trend and percentage change over the last 31 days.
-- The prevailing market mood (bullish, bearish, or neutral).
-- Key news headlines that influenced sentiment.
+				 Write a concise executive summary (at least 2, but not more than 3 short paragraphs max) that explains:
+					- The overall price trend and percentage change over the last 31 days.
+					- The prevailing market mood (bullish, bearish, or neutral).
+					- Key news headlines that influenced sentiment.
 
-Be clear, factual, and avoid jargon. Target audience: investors who want quick insights.
-`
+				 Be clear, factual, and avoid jargon. Target audience: investors who want quick insights.
+`,
+	})
+
+	return text
+}
