@@ -20,7 +20,10 @@ const getTimeSeriesStockData = async (asset: string) => {
 			},
 		})
 		console.log("Time series stock data fetched")
-		console.log(res.data)
+		if (res.data.Information) {
+			const error = createCustomError("API rate limit reached", 429)
+			throw error
+		}
 		return res.data as TimeSeriesStockData
 	} catch (err) {
 		const error = err as CustomError
