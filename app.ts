@@ -8,7 +8,7 @@ const app = express()
 
 app.use(
 	cors({
-		origin: "https://inova-frontend-one.vercel.app/", // "http://localhost:5173" // your frontend URL
+		origin: "https://inova-frontend-one.vercel.app", // "http://localhost:5173" // your frontend URL
 		methods: ["GET", "POST", "PUT", "DELETE"],
 		credentials: true,
 	})
